@@ -1,35 +1,35 @@
-## Methods
+# Methods
 
 All methods stored in YandexSDK singleton.
 
 **RU**
 Все методы находятся в YandexSDK синглтоне.
 
-#### YandexSDK.init_game() -> void
+### YandexSDK.init_game() -> void
 First method you need to call. If you don't, others methods won't work. It's just implement [start game method](https://yandex.ru/dev/games/doc/ru/sdk/sdk-gameready) from yandex sdk documentation.
 
 **RU**
 Самый первый метод, который необходимо вызвать. Он инициализирует YandexSDK, без его вызова не будет работать ни один другой метод sdk. Это просто реализация [метода](https://yandex.ru/dev/games/doc/ru/sdk/sdk-gameready) начала игры из документации.
 
-#### YandexSDK.show_ad() -> void
+### YandexSDK.show_ad() -> void
 Just show ad for user. Ad closing or cousing ad error will emmit **signal ad(result)**, result store 'closed' or 'error' String
 
 **RU**
 Просто показывает пользователю полноэкранную рекламу. Закрытие рекламы или ошибка показа вызовет сигнал **ad(result)**, переменная result содержит значение 'closed' или 'error'
 
-#### YandexSDK.show_rewarded_ad() -> void
+### YandexSDK.show_rewarded_ad() -> void
 Show rewarded ad for user. Will emmit **signal rewarded_ad(result)**, result store 'closed', 'rewaeded', 'closed' or 'error' String
 
 **RU**
 Показывает пользователю рекламу с наградой. Вызывает сигнал **rewarded_ad(result)**, переменная result содержит одно из строковых значений 'closed', 'rewaeded', 'closed' или 'error'
 
-#### YandexSDK.init_player() -> void
+### YandexSDK.init_player() -> void
 Initialization of player data, required for saves and other player related stuff. Methods below won't work, without this method calling.
 
 **RU**
 Инициализация данных игрока, необходимых для сохранения и других действий, связанных с игроком. Приведенные ниже методы не будут работать без вызова этого метода.
 
-#### YandexSDK.save_data(data: Dictionary, flush: bool = false) -> void
+### YandexSDK.save_data(data: Dictionary, flush: bool = false) -> void
 Saves the user data. The maximum data size should not exceed 200 KB.
 * data: Dictionary, an object containing key-value pairs.
 * flush: Boolean, specifies the order data is sent in. If the value is "true", the data is immediately sent to the server. If it's "false" (default), the request to send data is queued.
@@ -39,7 +39,7 @@ Saves the user data. The maximum data size should not exceed 200 KB.
 * data: Dictionary, содержащий пары ключ-значение.
 * flush: Boolean, определяет очередность отправки данных. При значении «true» данные будут отправлены на сервер немедленно; «false» (значение по умолчанию) — запрос на отправку данных будет поставлен в очередь.
 
-#### YandexSDK.save_stats(stats: Dictionary) -> void
+### YandexSDK.save_stats(stats: Dictionary) -> void
 Saves the user's numeric data. The maximum data size must not exceed 10 KB.
 * stats: Object, an object that contains key-value pairs where each value is a number.
 
@@ -47,7 +47,7 @@ Saves the user's numeric data. The maximum data size must not exceed 10 KB.
 Сохраняет численные данные пользователя. Максимальный размер данных не должен превышать 10 КБ.
 * stats: Dictionary, содержащий пары ключ-значение, где каждое значение должно быть числом.
 
-#### YandexSDK.load_data(keys: Array) -> void
+### YandexSDK.load_data(keys: Array) -> void
 Send request for get in-game user data, when done emmit **signal data_loaded(data)**, data is loaded Dictionary
 * keys: array, the list of keys to return.
 
@@ -55,7 +55,7 @@ Send request for get in-game user data, when done emmit **signal data_loaded(dat
 Отправляет запрос на получение внутриигровых пользовательских данных, после получения вызывает сигнал **data_loaded(data)**, data - Dictionary с полученными данными
 * keys: список ключей, которые необходимо вернуть.
 
-#### YandexSDK.load_stats(keys: Array) -> void
+### YandexSDK.load_stats(keys: Array) -> void
 Send request for get user's numeric data, when done emmit **signal stats_loaded(data)**, data is loaded Dictionary
 * keys: array, the list of keys to return.
 
